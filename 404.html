@@ -5,36 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="origin">
 <meta name="robots" content="noindex">
-<title>Another Seoul is now Modu Seoul</title>
+<title>Modu Seoul · moduseoul.com</title>
 <link rel="canonical" href="https://moduseoul.com/">
-<noscript><meta http-equiv="refresh" content="0;url=https://moduseoul.com/"></noscript>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff6ea;color:#333;margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}
+main{max-width:440px;width:100%}
+.logo{font-size:15px;font-weight:700;letter-spacing:.04em;color:#e8604c;margin:0 0 18px}
+.logo b{display:block;font-size:30px;letter-spacing:0;color:#333}
+h1{font-size:21px;margin:0 0 10px}
+p{margin:0 0 8px}
+.go{display:block;margin:22px 0 12px;padding:18px 20px;border-radius:16px;background:#e8604c;color:#fff;font-size:22px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #c24a38}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #c24a38}
+.go small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.note{font-size:14px;color:#777}
+nav{margin-top:26px;font-size:13px;line-height:2}
+nav a{color:#777;margin:0 6px;text-decoration:none;white-space:nowrap}
+nav a[aria-current]{color:#e8604c;font-weight:700}
+.rtl main{direction:rtl}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">moduseoul.com<b>모두서울 Modu Seoul</b></div>
+<h1 id="t">Our address has changed</h1>
+<p id="b">Another Seoul is now Modu Seoul. From now on, please come in at moduseoul.com.</p>
+<a class="go" id="go" href="https://moduseoul.com/"><span id="g">Go to</span> moduseoul.com →<small id="s" hidden>Your progress comes with you</small></a>
+<p class="note" id="n">Please update your bookmark too.</p>
+<nav id="langs"></nav>
+</main>
 <script>
-// another-seoul.com moved to moduseoul.com. This page lives on the old
-// address, so it can still read the player's data that the game saved in this
-// browser, and hands it to the new address in the #fragment (never sent to a
-// server). The game puts it back on arrival (src/core/domain-move.js).
+// another-seoul.com moved to moduseoul.com. This page no longer sends people
+// on by itself: they tap the button, so they learn the new address and stop
+// using this one (Yozi 2026-12-11). It still lives on the old address, so it
+// can read the player's data the game saved in this browser, and the button
+// hands it to the new address in the #fragment (never sent to a server). The
+// game puts it back on arrival (src/core/domain-move.js).
 (function () {
-  var to = 'https://moduseoul.com' + location.pathname + location.search;
+  // Order: real visitors to Korea first (Japan, China, Taiwan), then the rest.
+  var L = [
+    ['ja', '日本語', 'アドレスが変わりました', 'Another SeoulはModu Seoul（モドゥ・ソウル）になりました。これからは moduseoul.com からお入りください。', '', 'へ進む', 'プレイ記録もそのまま引き継がれます', 'ブックマークも新しいアドレスに変更してください。'],
+    ['zh', '简体中文', '网址已更改', 'Another Seoul 现已更名为 Modu Seoul。今后请通过 moduseoul.com 访问。', '前往', '', '你的游戏进度会一起带过去', '也请把书签改成新网址。'],
+    ['zht', '繁體中文', '網址已更改', 'Another Seoul 現已更名為 Modu Seoul。今後請從 moduseoul.com 進入。', '前往', '', '你的遊戲進度會一起帶過去', '也請把書籤改成新網址。'],
+    ['ko', '한국어', '주소가 바뀌었어요', '어나더서울은 이제 모두서울이에요. 앞으로는 moduseoul.com 으로 들어와 주세요.', '', '으로 가기', '진행 기록도 함께 옮겨져요', '즐겨찾기도 새 주소로 바꿔 주세요.'],
+    ['en', 'English', 'Our address has changed', 'Another Seoul is now Modu Seoul. From now on, please come in at moduseoul.com.', 'Go to', '', 'Your progress comes with you', 'Please update your bookmark too.'],
+    ['id', 'Bahasa Indonesia', 'Alamat kami sudah berubah', 'Another Seoul kini menjadi Modu Seoul. Mulai sekarang, silakan masuk lewat moduseoul.com.', 'Buka', '', 'Progres kamu ikut pindah', 'Jangan lupa perbarui bookmark kamu.'],
+    ['fr', 'Français', 'Notre adresse a changé', 'Another Seoul s’appelle désormais Modu Seoul. Dorénavant, venez sur moduseoul.com.', 'Aller sur', '', 'Votre progression vous suit', 'Pensez aussi à mettre à jour votre favori.'],
+    ['vi', 'Tiếng Việt', 'Địa chỉ đã thay đổi', 'Another Seoul nay là Modu Seoul. Từ giờ, hãy vào bằng moduseoul.com nhé.', 'Đến', '', 'Tiến trình chơi sẽ được chuyển theo', 'Hãy cập nhật cả dấu trang nhé.'],
+    ['th', 'ไทย', 'ที่อยู่เว็บเปลี่ยนแล้ว', 'Another Seoul เปลี่ยนชื่อเป็น Modu Seoul แล้ว ต่อไปนี้กรุณาเข้าที่ moduseoul.com', 'ไปที่', '', 'ความคืบหน้าของคุณจะย้ายไปด้วย', 'อย่าลืมเปลี่ยนบุ๊กมาร์กเป็นที่อยู่ใหม่ด้วย'],
+    ['pt', 'Português', 'Nosso endereço mudou', 'Another Seoul agora é Modu Seoul. A partir de agora, entre por moduseoul.com.', 'Ir para', '', 'Seu progresso vai junto', 'Atualize também seus favoritos.'],
+    ['ar', 'العربية', 'تغيّر عنواننا', 'أصبحت Another Seoul الآن Modu Seoul. من الآن فصاعدًا، ادخل عبر moduseoul.com.', 'اذهب إلى', '', 'سينتقل تقدّمك معك', 'لا تنسَ تحديث الإشارة المرجعية أيضًا.'],
+    ['es', 'Español', 'Nuestra dirección ha cambiado', 'Another Seoul ahora es Modu Seoul. A partir de ahora, entra por moduseoul.com.', 'Ir a', '', 'Tu progreso viene contigo', 'Actualiza también tu marcador.']
+  ];
+  var byCode = {}, i;
+  for (i = 0; i < L.length; i++) byCode[L[i][0]] = L[i];
+  function $(id) { return document.getElementById(id); }
+
+  // The player's save in this browser, for the #move= handoff.
+  var move = '', lang = '';
   try {
-    var keys = {}, k, i;
+    var keys = {}, k, n = 0;
     for (i = 0; i < localStorage.length; i++) {
       k = localStorage.key(i);
-      if (k && (k.indexOf('mk') === 0 || k.indexOf('as.') === 0)) keys[k] = localStorage.getItem(k);
+      if (k && (k.indexOf('mk') === 0 || k.indexOf('as.') === 0)) { keys[k] = localStorage.getItem(k); n++; }
     }
+    lang = keys['mk.lang'] || '';
     var json = JSON.stringify({ v: 1, keys: keys });
     // A very big save: send the account only; the cloud save brings the rest.
     if (json.length > 250000) json = JSON.stringify({ v: 1, keys: { mkauth: keys.mkauth || '', 'mk.lang': keys['mk.lang'] || '' } });
-    if (Object.keys(keys).length) {
-      var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      to += '#move=' + b64;
+    if (n) move = '#move=' + btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch (e) { /* storage blocked: the link still works, without the save */ }
+
+  function target() { return 'https://moduseoul.com' + location.pathname + location.search + move; }
+  var go = $('go');
+  go.href = target();
+  // Read the save again at tap time, in case another tab changed it.
+  go.addEventListener('click', function () { go.href = target(); });
+  if (move) $('s').hidden = false;
+
+  // Language: the one the game saved here, else the browser's, else English.
+  if (!byCode[lang]) {
+    lang = 'en';
+    var tags = navigator.languages || [navigator.language || ''];
+    for (i = 0; i < tags.length; i++) {
+      var t = String(tags[i] || '').toLowerCase();
+      var c = /^zh-(tw|hk|mo|hant)/.test(t) ? 'zht' : t.slice(0, 2);
+      if (byCode[c]) { lang = c; break; }
     }
-  } catch (e) { /* storage blocked: just go */ }
-  location.replace(to);
+  }
+
+  function show(code) {
+    var r = byCode[code] || byCode.en;
+    document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code === 'zht' ? 'zh-Hant' : code;
+    document.body.className = code === 'ar' ? 'rtl' : '';
+    $('t').textContent = r[2];
+    $('b').textContent = r[3];
+    $('g').textContent = r[4];
+    // Japanese and Korean put the verb after the address.
+    go.childNodes[1].nodeValue = (r[4] ? ' ' : '') + 'moduseoul.com' + (r[5] ? ' ' + r[5] : '') + (code === 'ar' ? ' ←' : ' →');
+    $('s').textContent = r[6];
+    $('n').textContent = r[7];
+    var a = $('langs').getElementsByTagName('a');
+    for (var j = 0; j < a.length; j++) {
+      if (a[j].getAttribute('data-l') === code) a[j].setAttribute('aria-current', 'true');
+      else a[j].removeAttribute('aria-current');
+    }
+  }
+
+  var nav = $('langs');
+  for (i = 0; i < L.length; i++) {
+    var a = document.createElement('a');
+    a.href = '#';
+    a.textContent = L[i][1];
+    a.setAttribute('data-l', L[i][0]);
+    a.onclick = function (e) { e.preventDefault(); show(this.getAttribute('data-l')); };
+    nav.appendChild(a);
+    nav.appendChild(document.createTextNode(' '));
+  }
+  show(lang);
 })();
 </script>
-<style>body{font:18px/1.5 system-ui,sans-serif;background:#fff6ea;color:#333;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:16px}a{color:#e8604c;font-weight:700}</style>
-</head>
-<body>
-<p>Another Seoul is now <b>Modu Seoul</b> · 어나더서울이 모두서울이 됐어요<br><a href="https://moduseoul.com/">moduseoul.com →</a></p>
 </body>
 </html>
